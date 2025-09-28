@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome to Neon Arcade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { height:100%; margin:0; padding:0; }
+    body {
+      font-family:'Orbitron',sans-serif;
+      background: radial-gradient(circle at center,#0d0d0d 0%, #000 100%);
+      color:#0ff;
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      overflow:hidden; text-align:center; position:relative;
+      opacity:0; animation: fadeIn 600ms ease-out forwards;
+    }
+    @keyframes fadeIn { to { opacity:1; } }
+    @keyframes fadeOut { to { opacity:0; } }
+    .fade-out { animation: fadeOut 600ms ease-out forwards; }
+
+    body::before {
+      content:""; position:absolute; top:0; left:0; right:0; bottom:0;
+      background-image:
+        linear-gradient(#0ff 1px, transparent 1px),
+        linear-gradient(90deg, #0ff 1px, transparent 1px);
+      background-size:50px 50px; opacity:.1; z-index:-1;
+      animation: moveGrid 25s linear infinite;
+    }
+    @keyframes moveGrid { from { background-position:0 0; } to { background-position:100px 100px; } }
+
+    h1 { font-size:2.8rem; margin-bottom:20px; text-shadow:0 0 15px #0ff, 0 0 40px #08f; }
+    p { max-width:600px; margin-bottom:40px; line-height:1.6; text-shadow:0 0 5px #0ff; }
+
+    .enter-btn {
+      padding:15px 35px; border:2px solid #0ff; border-radius:12px;
+      color:#0ff; text-decoration:none; font-size:1.2rem;
+      background:rgba(0,0,0,0.6); text-shadow:0 0 10px #0ff;
+      box-shadow:0 0 25px #0ff, 0 0 50px #08f inset;
+      transition:transform .3s, box-shadow .3s;
+    }
+    .enter-btn:hover { transform:scale(1.1); box-shadow:0 0 40px #0ff, 0 0 80px #08f; }
+
+    /* Spinner */
+    .spinner-container {
+      position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+      display:flex; flex-direction:column; align-items:center;
+      opacity:0; pointer-events:none; transition:opacity .3s; z-index:100;
+    }
+    .spinner {
+      width:60px; height:60px; border:6px solid rgba(0,255,255,0.2);
+      border-top-color:#0ff; border-radius:50%;
+      animation: spin 1s linear infinite;
+    }
+    .loading-text {
+      margin-top:15px; color:#0ff; font-size:1rem;
+      text-shadow:0 0 10px #0ff, 0 0 20px #08f;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes spin { 100% { transform:rotate(360deg); } }
+    @keyframes pulse { 0%,100% { opacity:.5; } 50% { opacity:1; } }
+    .show-spinner { opacity:1; }
+  </style>
+</head>
+<body>
+  <h1>🌌 Welcome to Neon Arcade 🌌</h1>
+  <p>
+    Step into a glowing cyber world of fun and weirdness.  
+    Play quirky little minigames, challenge your imagination,  
+    and discover powers no one ever asked for.
+  </p>
+  <a href="index.html" class="enter-btn" data-fade>Enter Arcade</a>
+
+  <div class="spinner-container" id="spinnerContainer">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading...</div>
+  </div>
+
+  <script>
+    const FADE_MS = 600;
+    document.querySelectorAll('a[data-fade]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        document.getElementById("spinnerContainer").classList.add("show-spinner");
+        document.body.classList.add('fade-out');
+        setTimeout(()=> window.location.href = a.href, FADE_MS);
+      });
+    });
+  </script>
+</body>
+</html>

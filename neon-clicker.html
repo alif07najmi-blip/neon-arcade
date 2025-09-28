@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Clicker</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Container */
+    .clicker-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      min-height: 100vh;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Clicker button */
+    .clicker-button {
+      font-size: 2rem;
+      padding: 1rem 2rem;
+      border: 2px solid #0ff;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.7);
+      color: #0ff;
+      cursor: pointer;
+      box-shadow: 0 0 15px #0ff, 0 0 30px #0ff;
+      transition: transform 0.1s ease, box-shadow 0.2s ease;
+    }
+
+    .clicker-button:active {
+      transform: scale(0.9);
+      box-shadow: 0 0 25px #f0f, 0 0 50px #0ff;
+    }
+
+    /* Score & Timer */
+    .score-display, .timer-display {
+      font-size: 1.5rem;
+      text-shadow: 0 0 10px #0ff, 0 0 20px #08f;
+    }
+
+    /* Back button style */
+    .back-button {
+      display: inline-block;
+      margin-top: 2rem;
+      text-align: center;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid #0ff;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #0ff, 0 0 30px #0ff inset;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      color: #0ff;
+    }
+
+    .back-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #0ff, 0 0 50px #08f inset;
+    }
+
+    /* Spinner for fade transition */
+    .spinner-container {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0; pointer-events: none; transition: opacity .3s; z-index:100;
+    }
+
+    .spinner {
+      width: 60px; height: 60px;
+      border: 6px solid rgba(0,255,255,0.2);
+      border-top-color:#0ff;
+      border-radius:50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .loading-text {
+      margin-top: 15px;
+      color:#0ff; font-size:1rem;
+      text-shadow:0 0 10px #0ff,0 0 20px #08f;
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes pulse { from {opacity:.7;} to {opacity:1;} }
+
+  </style>
+</head>
+<body>
+  <div class="clicker-container">
+    <h1>🔥 Neon Clicker 🔥</h1>
+    <p class="timer-display">Time: 10s</p>
+    <p class="score-display">Score: 0</p>
+    <button class="clicker-button">CLICK ME!</button>
+    <a href="index.html" class="back-button" data-fade>⬅ Back to Hub</a>
+  </div>
+
+  <div class="spinner-container" id="spinnerContainer">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading...</div>
+  </div>
+
+  <script>
+    // Clicker logic
+    const button = document.querySelector('.clicker-button');
+    const scoreDisplay = document.querySelector('.score-display');
+    const timerDisplay = document.querySelector('.timer-display');
+    let score = 0;
+    let timeLeft = 10;
+    let timer = null;
+
+    function startGame() {
+      if (timer) return; // prevent restart
+      timer = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = "Time: " + timeLeft + "s";
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          timer = null;
+          button.disabled = true;
+          timerDisplay.textContent = "⏰ Time’s up!";
+        }
+      }, 1000);
+    }
+
+    button.addEventListener('click', () => {
+      if (!timer) startGame();
+      score++;
+      scoreDisplay.textContent = "Score: " + score;
+    });
+
+    // Fade transition for back button
+    const FADE_MS = 600;
+    document.querySelectorAll('a[data-fade]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.getElementById("spinnerContainer").classList.add("show-spinner");
+        document.body.classList.add('fade-out');
+        setTimeout(()=> window.location.href = a.href, FADE_MS);
+      });
+    });
+  </script>
+</body>
+</html>
